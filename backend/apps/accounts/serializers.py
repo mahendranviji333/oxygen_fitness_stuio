@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+from apps.members.models import Member
 
 User = get_user_model()
 
@@ -24,6 +25,8 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         user = User.objects.create_user(**validated_data)
+        # Auto-create Member profile
+        Member.objects.create(user=user)
         return user
 
 

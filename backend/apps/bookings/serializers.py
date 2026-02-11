@@ -49,12 +49,19 @@ class BookingCreateSerializer(serializers.ModelSerializer):
         slot = attrs['slot']
         date = attrs['date']
 
+        # Ensure member profile exists
+        user = self.context['request'].user
+        if not hasattr(user, 'member_profile'):
+            from apps.members.models import Member
+            Member.objects.create(user=user)
+
+        member = user.member_profile
+
         # Check availability
         if slot.get_availability(date) <= 0:
             raise serializers.ValidationError("This slot is fully booked for the selected date.")
 
         # Check if member already booked this slot
-        member = self.context['request'].user.member_profile
         if Booking.objects.filter(
             member=member, slot=slot, date=date,
             status__in=['confirmed', 'checked_in']

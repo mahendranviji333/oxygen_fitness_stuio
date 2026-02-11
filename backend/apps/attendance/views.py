@@ -41,6 +41,8 @@ class AttendanceViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['post'])
     def check_out(self, request):
         """Check out a member from the gym."""
+        from apps.members.models import Member
+
         user = request.user
         member_id = request.data.get('member_id')
 
@@ -48,15 +50,17 @@ class AttendanceViewSet(viewsets.ModelViewSet):
             attendance = Attendance.objects.filter(
                 member_id=member_id, check_out__isnull=True
             ).first()
-        elif hasattr(user, 'member_profile'):
-            attendance = Attendance.objects.filter(
-                member=user.member_profile, check_out__isnull=True
-            ).first()
         else:
-            return Response(
-                {"error": "Member profile not found."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+            try:
+                member = Member.objects.get(user=user)
+            except Member.DoesNotExist:
+                return Response(
+                    {"error": "Member profile not found."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            attendance = Attendance.objects.filter(
+                member=member, check_out__isnull=True
+            ).first()
 
         if not attendance:
             return Response(

@@ -28,10 +28,16 @@ class CheckInSerializer(serializers.Serializer):
             except Member.DoesNotExist:
                 raise serializers.ValidationError("Member not found.")
         else:
+            # Try to get or auto-create member profile
             try:
-                attrs['member'] = user.member_profile
+                attrs['member'] = Member.objects.get(user=user)
             except Member.DoesNotExist:
-                raise serializers.ValidationError("Member profile not found.")
+                if user.role == 'member':
+                    attrs['member'] = Member.objects.create(user=user)
+                else:
+                    raise serializers.ValidationError(
+                        "No member profile found. Please contact the front desk."
+                    )
 
         # Check if already checked in
         if Attendance.objects.filter(member=attrs['member'], check_out__isnull=True).exists():

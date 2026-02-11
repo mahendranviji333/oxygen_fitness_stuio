@@ -1,0 +1,37 @@
+{
+  "name": "oxygen-fitness-studio",
+  "version": "1.0.0",
+  "description": "Oxygen Fitness Studio - Gym Management System",
+  "productName": "Oxygen Fitness Studio",
+  "author": "Oxygen Fitness",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "lint": "eslint --ext .js,.vue src",
+    "format": "prettier --write \"**/*.{js,vue,css,html,md,json}\""
+  },
+  "dependencies": {
+    "@quasar/extras": "^1.16.9",
+    "axios": "^1.6.5",
+    "pinia": "^2.1.7",
+    "quasar": "^2.14.2",
+    "vue": "^3.4.15",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^1.8.0",
+    "@quasar/quasar-app-extension-qcalendar": "^4.0.0",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.56.0",
+    "eslint-plugin-vue": "^9.20.1",
+    "postcss": "^8.4.33",
+    "prettier": "^3.2.4",
+    "vite": "^5.0.12"
+  },
+  "engines": {
+    "node": "^20 || ^18",
+    "npm": ">= 6.13.4",
+    "yarn": ">= 1.21.1"
+  }
+}
